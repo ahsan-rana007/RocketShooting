@@ -15,15 +15,16 @@ public class CollisionHandlerPlayer : MonoBehaviour
     void actionToDo()
     {
         disablingScript();
-        this.gameObject.GetComponent<Rigidbody>().useGravity = true;
-        this.gameObject.GetComponent<Rigidbody>().isKinematic = false;
+        Gm.playerPlane.gameObject.GetComponent<Rigidbody>().useGravity = true;
+        Gm.playerPlane.gameObject.GetComponent<Rigidbody>().isKinematic = false;
+        Gm.playerPlane.gameObject.GetComponent<Collider>().enabled = false;
         Invoke("reloadLevel", 1.5f);
         Gm.explosion.Play();
     }
 
     void disablingScript()
     {
-        this.gameObject.GetComponent<PlayerControls>().enabled = false;
+        Gm.playerPlane.gameObject.GetComponent<PlayerControls>().enabled = false;
     }
 
     void reloadLevel()

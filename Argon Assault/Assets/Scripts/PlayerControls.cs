@@ -35,6 +35,7 @@ public class PlayerControls : MonoBehaviour
     {
         movement.Disable();
         fire.Disable();
+        laserManipulation(false);
     }
 
     // Update is called once per frame
